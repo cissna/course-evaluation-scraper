@@ -1,17 +1,13 @@
-# Database changes for the overnight branches
+# Database migrations
 
-Both migrations were **applied to the live Supabase database with the owner's approval** on October 4, 2026 (02:01 UTC on October 5), after a fresh backup. They preserved all 34,574 evaluation reports and 19,175 metadata rows, took about 0.21 and 0.06 seconds, and were followed by a successful version-3 benchmark build with both weighting modes. RLS and revoked client grants were verified. A real Vercel recheck with no new reports left the counter at zero and released its lease.
+Both migrations are applied to the live Supabase database.
 
-Before release, both migrations and their rollback were rehearsed on a disposable local PostgreSQL 17 database loaded from the existing exports: apply, rollback, and reapply all succeeded, preserving all 33,502 local evaluation reports. This does not establish concurrent-worker recovery under failure. No additional database test suite is required by this handoff.
-
-1. `001_professor_search_and_scrape_locks.sql`: nullable lease on `course_metadata`, a timestamp trigger that excludes lock-only updates, a literal instructor-name helper, and query indexes. Multiple-professor parsing has been removed at the owner's request.
+1. `001_professor_search_and_scrape_locks.sql`: nullable lease on `course_metadata`, a timestamp trigger that excludes lock-only updates, a literal instructor-name helper, and query indexes.
 2. `002_percentile_benchmarks.sql`: one current percentile mapping, a pending-evaluation counter, and an `AFTER INSERT` trigger on `courses` to increment it. The cache has row-level security enabled and no client policies; grants to `PUBLIC` and, when present, Supabase's `anon`/`authenticated` roles are revoked. The backend accesses it through its server-side database connection.
 
 Run each SQL file with `psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f <file>` when authorized. The migrations are transactional and can be reapplied. Existing evaluation records and course groupings are preserved. Index creation takes a normal table lock during migration; schedule this with the release for a large database. Reapplying 001 removes the superseded list-parser function/index if an earlier review version was applied.
 
-The production preflight confirmed that the configured database connection is the `postgres` table owner, so enabling RLS does not block the backend or its insert trigger. This project grants new public tables broad client privileges by default; explicit RLS and grant removal prevent exposing the new cache through Supabase's Data API. The existing `courses` and `course_metadata` access policies are unchanged. See [Supabase's RLS and grants guidance](https://supabase.com/docs/guides/database/postgres/row-level-security#enable-rls-and-set-the-grants).
-
-[Production release steps](../docs/PRODUCTION_RELEASE.md) cover the backup, migration order, initial benchmark build, deployment, and rollback.
+The configured database connection is the `postgres` table owner, so enabling RLS does not block the backend or its insert trigger. This project grants new public tables broad client privileges by default; explicit RLS and grant removal prevent exposing the new cache through Supabase's Data API. The existing `courses` and `course_metadata` access policies are unchanged. See [Supabase's RLS and grants guidance](https://supabase.com/docs/guides/database/postgres/row-level-security#enable-rls-and-set-the-grants).
 
 ## Rollback
 

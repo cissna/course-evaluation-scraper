@@ -1,6 +1,4 @@
-# Reviewing course and professor comparisons
-
-Comparisons implement TODO #13–14, originally prepared on `codex/overnight-comparisons` above `codex/overnight-improvements` and subsequently released through `dev` to `main`. The original feature branches remain as review references. [OVERNIGHT_REVIEW.md](../OVERNIGHT_REVIEW.md) records implementation decisions and remaining manual review.
+# Course and professor comparisons
 
 ## Result selection and shared settings
 

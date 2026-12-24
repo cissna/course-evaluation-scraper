@@ -93,7 +93,7 @@ Side-by-side results share one refresh banner above their headings. It lists cou
 
 ## Review
 
-Run `npm run build` in `frontend` to create a production build. The added test suites and test-only scripts have been removed at the owner's request. See [OVERNIGHT_REVIEW.md](OVERNIGHT_REVIEW.md) for implementation decisions and remaining manual review, and [migration instructions](migrations/README.md) for applying or rolling back the prepared SQL.
+Run `npm run build` in `frontend` to create a production build. See [migration instructions](migrations/README.md) for applying or rolling back the SQL migrations.
 
 ## Deployment
 
