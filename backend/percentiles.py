@@ -16,7 +16,7 @@ METRICS = {
     'ta_frequency': QUALITY,
 }
 PERIOD = re.compile(r'\.(?:IN|SP|SU|FA)\.?(\d{2})$')
-BENCHMARK_VERSION = 4
+BENCHMARK_VERSION = 5
 # Count saved course/section/term reports, each aggregating student responses.
 REBUILD_AFTER_EVALUATIONS = 1_000
 

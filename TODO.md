@@ -131,7 +131,7 @@ Fundamentally, the search button should be tied to the search box and nothing el
 
 ## [#16](https://github.com/cissna/course-evaluation-scraper/issues/16): pre-compute course groupings using SIS API
 
-**Planning note:** Needs a lot more definition before implementation. The ideas below are exploratory, not a ready overnight specification. Discuss together with professor-name groupings; defer both for now.
+**Done for course groupings:** `one-time-scripts/build_course_groups.py` generates `backend/course_groups_data.py`. Professor-name groupings are still deferred.
 
 simple:
 look for courses with the same name but different course codes, that were always run at the same time, with the same professor
